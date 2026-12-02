@@ -1,12 +1,12 @@
 Simulation	SoftwareName	JaamSim	-
 Simulation	SoftwareVersion	2026-05	-
-Simulation	ConfigurationFile	C:\Users\ASUS\Documents\kuliah\sem_5\pemsim\Existing_System.cfg	-
+Simulation	ConfigurationFile	C:\Users\ASUS\Documents\kuliah\sem_5\pemsim\FP\models\A_existing\Existing_System.cfg	-
 Simulation	ScenarioNumber	1.0	-
 Simulation	ScenarioIndex	{1}	-
 Simulation	ReplicationNumber	1.0	-
 Simulation	RunNumber	1.0	-
 Simulation	RunIndex	{1}	-
-Simulation	PresentTimeAndDate	Nov 22, 2026 13:51	-
+Simulation	PresentTimeAndDate	Nov 30, 2026 21:42	-
 Simulation	PresentSimulationTime	0.0	min
 Simulation	RunDuration	240.0	min
 Simulation	InitializationDuration	0.0	min

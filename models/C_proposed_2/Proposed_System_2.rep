@@ -1,0 +1,751 @@
+Simulation	SoftwareName	JaamSim	-
+Simulation	SoftwareVersion	2026-05	-
+Simulation	ConfigurationFile	C:\Users\ASUS\Documents\kuliah\sem_5\pemsim\FP\models\C_proposed_2\Proposed_System_2.cfg	-
+Simulation	ScenarioNumber	1.0	-
+Simulation	ScenarioIndex	{1}	-
+Simulation	ReplicationNumber	1.0	-
+Simulation	RunNumber	1.0	-
+Simulation	RunIndex	{1}	-
+Simulation	PresentTimeAndDate	Nov 30, 2026 21:44	-
+Simulation	PresentSimulationTime	240.0	min
+Simulation	RunDuration	240.0	min
+Simulation	InitializationDuration	0.0	min
+
+*** Assign ***
+
+AssignPaxClass	StateTimes[None]	240.0	min
+AssignPaxClass	TotalTime	240.0	min
+AssignPaxClass	NumberAdded	1183.0	-
+AssignPaxClass	NumberProcessed	1183.0	-
+
+EcoInCheckInQ	StateTimes[None]	240.0	min
+EcoInCheckInQ	TotalTime	240.0	min
+EcoInCheckInQ	NumberAdded	812.0	-
+EcoInCheckInQ	NumberProcessed	812.0	-
+
+EcoInSecurityQ	StateTimes[None]	240.0	min
+EcoInSecurityQ	TotalTime	240.0	min
+EcoInSecurityQ	NumberAdded	787.0	-
+EcoInSecurityQ	NumberProcessed	787.0	-
+
+EcoOutCheckIn	StateTimes[None]	240.0	min
+EcoOutCheckIn	TotalTime	240.0	min
+EcoOutCheckIn	NumberAdded	795.0	-
+EcoOutCheckIn	NumberProcessed	795.0	-
+
+EcoOutSecurity	StateTimes[None]	240.0	min
+EcoOutSecurity	TotalTime	240.0	min
+EcoOutSecurity	NumberAdded	781.0	-
+EcoOutSecurity	NumberProcessed	781.0	-
+
+InGateQ	StateTimes[None]	240.0	min
+InGateQ	TotalTime	240.0	min
+InGateQ	NumberAdded	1111.0	-
+InGateQ	NumberProcessed	1111.0	-
+
+PrioInCheckInQ	StateTimes[None]	240.0	min
+PrioInCheckInQ	TotalTime	240.0	min
+PrioInCheckInQ	NumberAdded	360.0	-
+PrioInCheckInQ	NumberProcessed	360.0	-
+
+PrioInSecurityQ	StateTimes[None]	240.0	min
+PrioInSecurityQ	TotalTime	240.0	min
+PrioInSecurityQ	NumberAdded	354.0	-
+PrioInSecurityQ	NumberProcessed	354.0	-
+
+PrioOutCheckIn	StateTimes[None]	240.0	min
+PrioOutCheckIn	TotalTime	240.0	min
+PrioOutCheckIn	NumberAdded	357.0	-
+PrioOutCheckIn	NumberProcessed	357.0	-
+
+PrioOutSecurity	StateTimes[None]	240.0	min
+PrioOutSecurity	TotalTime	240.0	min
+PrioOutSecurity	NumberAdded	351.0	-
+PrioOutSecurity	NumberProcessed	351.0	-
+
+*** Branch ***
+
+CIExitBranch	StateTimes[None]	240.0	min
+CIExitBranch	TotalTime	240.0	min
+CIExitBranch	NumberAdded	377.0	-
+CIExitBranch	NumberProcessed	377.0	-
+
+ClassBranch	StateTimes[None]	240.0	min
+ClassBranch	TotalTime	240.0	min
+ClassBranch	NumberAdded	1183.0	-
+ClassBranch	NumberProcessed	1183.0	-
+
+ExitBranch	StateTimes[None]	240.0	min
+ExitBranch	TotalTime	240.0	min
+ExitBranch	NumberAdded	1103.0	-
+ExitBranch	NumberProcessed	1103.0	-
+
+SecExitBranch	StateTimes[None]	240.0	min
+SecExitBranch	TotalTime	240.0	min
+SecExitBranch	NumberAdded	427.0	-
+SecExitBranch	NumberProcessed	427.0	-
+
+*** EntityConveyor ***
+
+WalkToEcoCheckIn	StateTimes[Breakdown]	0.0	min
+WalkToEcoCheckIn	StateTimes[Idle]	0.76607075	min
+WalkToEcoCheckIn	StateTimes[Maintenance]	0.0	min
+WalkToEcoCheckIn	StateTimes[Stopped]	0.0	min
+WalkToEcoCheckIn	StateTimes[Working]	239.23392925	min
+WalkToEcoCheckIn	TotalTime	240.0	min
+WalkToEcoCheckIn	Utilisation	0.9968080385416666	-
+WalkToEcoCheckIn	Commitment	0.9968080385416667	-
+WalkToEcoCheckIn	Availability	1.0	-
+WalkToEcoCheckIn	Reliability	1.0	-
+WalkToEcoCheckIn	NumberAdded	820.0	-
+WalkToEcoCheckIn	NumberProcessed	812.0	-
+
+WalkToEcoSecurity	StateTimes[Breakdown]	0.0	min
+WalkToEcoSecurity	StateTimes[Idle]	5.558365499999999	min
+WalkToEcoSecurity	StateTimes[Maintenance]	0.0	min
+WalkToEcoSecurity	StateTimes[Stopped]	0.0	min
+WalkToEcoSecurity	StateTimes[Working]	234.4416345	min
+WalkToEcoSecurity	TotalTime	240.0	min
+WalkToEcoSecurity	Utilisation	0.97684014375	-
+WalkToEcoSecurity	Commitment	0.9768401437500001	-
+WalkToEcoSecurity	Availability	1.0	-
+WalkToEcoSecurity	Reliability	1.0	-
+WalkToEcoSecurity	NumberAdded	795.0	-
+WalkToEcoSecurity	NumberProcessed	787.0	-
+
+WalkToLounge	StateTimes[Breakdown]	0.0	min
+WalkToLounge	StateTimes[Idle]	8.137093983333333	min
+WalkToLounge	StateTimes[Maintenance]	0.0	min
+WalkToLounge	StateTimes[Stopped]	0.0	min
+WalkToLounge	StateTimes[Working]	231.86290601666667	min
+WalkToLounge	TotalTime	240.0	min
+WalkToLounge	Utilisation	0.9660954417361111	-
+WalkToLounge	Commitment	0.9660954417361111	-
+WalkToLounge	Availability	1.0	-
+WalkToLounge	Reliability	1.0	-
+WalkToLounge	NumberAdded	1132.0	-
+WalkToLounge	NumberProcessed	1111.0	-
+
+WalkToPrioCheckIn	StateTimes[Breakdown]	0.0	min
+WalkToPrioCheckIn	StateTimes[Idle]	10.96600215	min
+WalkToPrioCheckIn	StateTimes[Maintenance]	0.0	min
+WalkToPrioCheckIn	StateTimes[Stopped]	0.0	min
+WalkToPrioCheckIn	StateTimes[Working]	229.03399785	min
+WalkToPrioCheckIn	TotalTime	240.0	min
+WalkToPrioCheckIn	Utilisation	0.9543083243749999	-
+WalkToPrioCheckIn	Commitment	0.954308324375	-
+WalkToPrioCheckIn	Availability	1.0	-
+WalkToPrioCheckIn	Reliability	1.0	-
+WalkToPrioCheckIn	NumberAdded	363.0	-
+WalkToPrioCheckIn	NumberProcessed	360.0	-
+
+WalkToPrioSecurity	StateTimes[Breakdown]	0.0	min
+WalkToPrioSecurity	StateTimes[Idle]	7.981468466666667	min
+WalkToPrioSecurity	StateTimes[Maintenance]	0.0	min
+WalkToPrioSecurity	StateTimes[Stopped]	0.0	min
+WalkToPrioSecurity	StateTimes[Working]	232.01853153333332	min
+WalkToPrioSecurity	TotalTime	240.0	min
+WalkToPrioSecurity	Utilisation	0.9667438813888888	-
+WalkToPrioSecurity	Commitment	0.9667438813888889	-
+WalkToPrioSecurity	Availability	1.0	-
+WalkToPrioSecurity	Reliability	1.0	-
+WalkToPrioSecurity	NumberAdded	357.0	-
+WalkToPrioSecurity	NumberProcessed	354.0	-
+
+*** EntityGenerator ***
+
+PassengerArrival	StateTimes[Breakdown]	0.0	min
+PassengerArrival	StateTimes[Idle]	0.0	min
+PassengerArrival	StateTimes[Maintenance]	0.0	min
+PassengerArrival	StateTimes[Stopped]	0.0	min
+PassengerArrival	StateTimes[Working]	240.0	min
+PassengerArrival	TotalTime	240.0	min
+PassengerArrival	Utilisation	1.0	-
+PassengerArrival	Commitment	1.0	-
+PassengerArrival	Availability	1.0	-
+PassengerArrival	Reliability	1.0	-
+PassengerArrival	NumberAdded	1183.0	-
+PassengerArrival	NumberProcessed	1183.0	-
+
+*** EntitySink ***
+
+Departed	StateTimes[None]	240.0	min
+Departed	TotalTime	240.0	min
+Departed	NumberAdded	1103.0	-
+Departed	NumberProcessed	1103.0	-
+
+*** Queue ***
+
+EcoCheckInQueue	StateTimes[None]	240.0	min
+EcoCheckInQueue	TotalTime	240.0	min
+EcoCheckInQueue	NumberAdded	812.0	-
+EcoCheckInQueue	NumberProcessed	808.0	-
+EcoCheckInQueue	QueueLengthAverage	0.5037098548611122	-
+EcoCheckInQueue	QueueLengthStandardDeviation	1.3705299825064523	-
+EcoCheckInQueue	QueueLengthMinimum	0.0	-
+EcoCheckInQueue	QueueLengthMaximum	10.0	-
+EcoCheckInQueue	QueueLengthTimes[0]	197.3993317833333	min
+EcoCheckInQueue	QueueLengthTimes[1]	15.263170116666553	min
+EcoCheckInQueue	QueueLengthTimes[2]	8.129383266666823	min
+EcoCheckInQueue	QueueLengthTimes[3]	6.06993228333332	min
+EcoCheckInQueue	QueueLengthTimes[4]	4.39262738333332	min
+EcoCheckInQueue	QueueLengthTimes[5]	3.2298047833333308	min
+EcoCheckInQueue	QueueLengthTimes[6]	2.4563984166666537	min
+EcoCheckInQueue	QueueLengthTimes[7]	2.042161083333349	min
+EcoCheckInQueue	QueueLengthTimes[8]	0.8029608166666852	min
+EcoCheckInQueue	QueueLengthTimes[9]	0.16040706666666057	min
+EcoCheckInQueue	QueueLengthTimes[10]	0.05382300000000365	min
+EcoCheckInQueue	QueueLengthFractions[0]	0.8224972157638888	-
+EcoCheckInQueue	QueueLengthFractions[1]	0.06359654215277731	-
+EcoCheckInQueue	QueueLengthFractions[2]	0.03387243027777843	-
+EcoCheckInQueue	QueueLengthFractions[3]	0.025291384513888834	-
+EcoCheckInQueue	QueueLengthFractions[4]	0.018302614097222166	-
+EcoCheckInQueue	QueueLengthFractions[5]	0.013457519930555545	-
+EcoCheckInQueue	QueueLengthFractions[6]	0.010234993402777724	-
+EcoCheckInQueue	QueueLengthFractions[7]	0.008509004513888953	-
+EcoCheckInQueue	QueueLengthFractions[8]	0.0033456700694445216	-
+EcoCheckInQueue	QueueLengthFractions[9]	6.683627777777524E-4	-
+EcoCheckInQueue	QueueLengthFractions[10]	2.2426250000001522E-4	-
+EcoCheckInQueue	QueueLengthCumulativeFractions[0]	0.8224972157638888	-
+EcoCheckInQueue	QueueLengthCumulativeFractions[1]	0.8860937579166661	-
+EcoCheckInQueue	QueueLengthCumulativeFractions[2]	0.9199661881944445	-
+EcoCheckInQueue	QueueLengthCumulativeFractions[3]	0.9452575727083333	-
+EcoCheckInQueue	QueueLengthCumulativeFractions[4]	0.9635601868055554	-
+EcoCheckInQueue	QueueLengthCumulativeFractions[5]	0.977017706736111	-
+EcoCheckInQueue	QueueLengthCumulativeFractions[6]	0.9872527001388887	-
+EcoCheckInQueue	QueueLengthCumulativeFractions[7]	0.9957617046527776	-
+EcoCheckInQueue	QueueLengthCumulativeFractions[8]	0.9991073747222221	-
+EcoCheckInQueue	QueueLengthCumulativeFractions[9]	0.9997757374999998	-
+EcoCheckInQueue	QueueLengthCumulativeFractions[10]	0.9999999999999998	-
+EcoCheckInQueue	AverageQueueTime	0.14887976005747158	min
+EcoCheckInQueue	NumberReneged	0.0	-
+
+EcoSecurityQueue	StateTimes[None]	240.0	min
+EcoSecurityQueue	TotalTime	240.0	min
+EcoSecurityQueue	NumberAdded	787.0	-
+EcoSecurityQueue	NumberProcessed	787.0	-
+EcoSecurityQueue	QueueLengthAverage	0.10771019805555546	-
+EcoSecurityQueue	QueueLengthStandardDeviation	0.42738114353109213	-
+EcoSecurityQueue	QueueLengthMinimum	0.0	-
+EcoSecurityQueue	QueueLengthMaximum	5.0	-
+EcoSecurityQueue	QueueLengthTimes[0]	222.06629845	min
+EcoSecurityQueue	QueueLengthTimes[1]	12.01758496666665	min
+EcoSecurityQueue	QueueLengthTimes[2]	4.36238169999999	min
+EcoSecurityQueue	QueueLengthTimes[3]	1.1280821333333355	min
+EcoSecurityQueue	QueueLengthTimes[4]	0.40441098333333986	min
+EcoSecurityQueue	QueueLengthTimes[5]	0.021241766666662443	min
+EcoSecurityQueue	QueueLengthFractions[0]	0.9252762435416667	-
+EcoSecurityQueue	QueueLengthFractions[1]	0.05007327069444437	-
+EcoSecurityQueue	QueueLengthFractions[2]	0.018176590416666624	-
+EcoSecurityQueue	QueueLengthFractions[3]	0.004700342222222231	-
+EcoSecurityQueue	QueueLengthFractions[4]	0.0016850457638889161	-
+EcoSecurityQueue	QueueLengthFractions[5]	8.850736111109351E-5	-
+EcoSecurityQueue	QueueLengthCumulativeFractions[0]	0.9252762435416667	-
+EcoSecurityQueue	QueueLengthCumulativeFractions[1]	0.975349514236111	-
+EcoSecurityQueue	QueueLengthCumulativeFractions[2]	0.9935261046527777	-
+EcoSecurityQueue	QueueLengthCumulativeFractions[3]	0.998226446875	-
+EcoSecurityQueue	QueueLengthCumulativeFractions[4]	0.9999114926388889	-
+EcoSecurityQueue	QueueLengthCumulativeFractions[5]	1.0	-
+EcoSecurityQueue	AverageQueueTime	0.03284682024565859	min
+EcoSecurityQueue	NumberReneged	0.0	-
+
+GateQueue	StateTimes[None]	240.0	min
+GateQueue	TotalTime	240.0	min
+GateQueue	NumberAdded	1111.0	-
+GateQueue	NumberProcessed	1106.0	-
+GateQueue	QueueLengthAverage	0.44182210416666823	-
+GateQueue	QueueLengthStandardDeviation	0.9999161884004562	-
+GateQueue	QueueLengthMinimum	0.0	-
+GateQueue	QueueLengthMaximum	8.0	-
+GateQueue	QueueLengthTimes[0]	186.53541756666633	min
+GateQueue	QueueLengthTimes[1]	23.965451383333665	min
+GateQueue	QueueLengthTimes[2]	15.937050249999919	min
+GateQueue	QueueLengthTimes[3]	7.4235526833334005	min
+GateQueue	QueueLengthTimes[4]	4.1185286166666435	min
+GateQueue	QueueLengthTimes[5]	1.059649000000032	min
+GateQueue	QueueLengthTimes[6]	0.6773409666666567	min
+GateQueue	QueueLengthTimes[7]	0.17338646666666288	min
+GateQueue	QueueLengthTimes[8]	0.10962306666666942	min
+GateQueue	QueueLengthFractions[0]	0.7772309065277764	-
+GateQueue	QueueLengthFractions[1]	0.09985604743055693	-
+GateQueue	QueueLengthFractions[2]	0.06640437604166632	-
+GateQueue	QueueLengthFractions[3]	0.03093146951388917	-
+GateQueue	QueueLengthFractions[4]	0.017160535902777684	-
+GateQueue	QueueLengthFractions[5]	0.0044152041666668	-
+GateQueue	QueueLengthFractions[6]	0.002822254027777736	-
+GateQueue	QueueLengthFractions[7]	7.224436111110953E-4	-
+GateQueue	QueueLengthFractions[8]	4.5676277777778926E-4	-
+GateQueue	QueueLengthCumulativeFractions[0]	0.7772309065277764	-
+GateQueue	QueueLengthCumulativeFractions[1]	0.8770869539583332	-
+GateQueue	QueueLengthCumulativeFractions[2]	0.9434913299999996	-
+GateQueue	QueueLengthCumulativeFractions[3]	0.9744227995138888	-
+GateQueue	QueueLengthCumulativeFractions[4]	0.9915833354166664	-
+GateQueue	QueueLengthCumulativeFractions[5]	0.9959985395833333	-
+GateQueue	QueueLengthCumulativeFractions[6]	0.998820793611111	-
+GateQueue	QueueLengthCumulativeFractions[7]	0.999543237222222	-
+GateQueue	QueueLengthCumulativeFractions[8]	0.9999999999999999	-
+GateQueue	AverageQueueTime	0.09544311881188153	min
+GateQueue	NumberReneged	0.0	-
+
+PrioCheckInQueue	StateTimes[None]	240.0	min
+PrioCheckInQueue	TotalTime	240.0	min
+PrioCheckInQueue	NumberAdded	360.0	-
+PrioCheckInQueue	NumberProcessed	359.0	-
+PrioCheckInQueue	QueueLengthAverage	3.2055914614583334	-
+PrioCheckInQueue	QueueLengthStandardDeviation	3.375038976164311	-
+PrioCheckInQueue	QueueLengthMinimum	0.0	-
+PrioCheckInQueue	QueueLengthMaximum	12.0	-
+PrioCheckInQueue	QueueLengthTimes[0]	73.09978174999996	min
+PrioCheckInQueue	QueueLengthTimes[1]	31.38975603333338	min
+PrioCheckInQueue	QueueLengthTimes[2]	25.358081850000026	min
+PrioCheckInQueue	QueueLengthTimes[3]	21.095781249999927	min
+PrioCheckInQueue	QueueLengthTimes[4]	17.364930716666667	min
+PrioCheckInQueue	QueueLengthTimes[5]	12.844009016666693	min
+PrioCheckInQueue	QueueLengthTimes[6]	14.133196483333299	min
+PrioCheckInQueue	QueueLengthTimes[7]	8.716749750000076	min
+PrioCheckInQueue	QueueLengthTimes[8]	8.210341333333258	min
+PrioCheckInQueue	QueueLengthTimes[9]	8.483102616666747	min
+PrioCheckInQueue	QueueLengthTimes[10]	11.169095783333221	min
+PrioCheckInQueue	QueueLengthTimes[11]	6.8912008833333935	min
+PrioCheckInQueue	QueueLengthTimes[12]	1.24397253333334	min
+PrioCheckInQueue	QueueLengthFractions[0]	0.3045824239583332	-
+PrioCheckInQueue	QueueLengthFractions[1]	0.1307906501388891	-
+PrioCheckInQueue	QueueLengthFractions[2]	0.10565867437500011	-
+PrioCheckInQueue	QueueLengthFractions[3]	0.08789908854166636	-
+PrioCheckInQueue	QueueLengthFractions[4]	0.0723538779861111	-
+PrioCheckInQueue	QueueLengthFractions[5]	0.05351670423611122	-
+PrioCheckInQueue	QueueLengthFractions[6]	0.058888318680555406	-
+PrioCheckInQueue	QueueLengthFractions[7]	0.03631979062500032	-
+PrioCheckInQueue	QueueLengthFractions[8]	0.03420975555555524	-
+PrioCheckInQueue	QueueLengthFractions[9]	0.035346260902778114	-
+PrioCheckInQueue	QueueLengthFractions[10]	0.04653789909722175	-
+PrioCheckInQueue	QueueLengthFractions[11]	0.02871333701388914	-
+PrioCheckInQueue	QueueLengthFractions[12]	0.005183218888888916	-
+PrioCheckInQueue	QueueLengthCumulativeFractions[0]	0.3045824239583332	-
+PrioCheckInQueue	QueueLengthCumulativeFractions[1]	0.43537307409722226	-
+PrioCheckInQueue	QueueLengthCumulativeFractions[2]	0.5410317484722224	-
+PrioCheckInQueue	QueueLengthCumulativeFractions[3]	0.6289308370138887	-
+PrioCheckInQueue	QueueLengthCumulativeFractions[4]	0.7012847149999999	-
+PrioCheckInQueue	QueueLengthCumulativeFractions[5]	0.7548014192361111	-
+PrioCheckInQueue	QueueLengthCumulativeFractions[6]	0.8136897379166665	-
+PrioCheckInQueue	QueueLengthCumulativeFractions[7]	0.8500095285416669	-
+PrioCheckInQueue	QueueLengthCumulativeFractions[8]	0.8842192840972222	-
+PrioCheckInQueue	QueueLengthCumulativeFractions[9]	0.9195655450000003	-
+PrioCheckInQueue	QueueLengthCumulativeFractions[10]	0.966103444097222	-
+PrioCheckInQueue	QueueLengthCumulativeFractions[11]	0.9948167811111112	-
+PrioCheckInQueue	QueueLengthCumulativeFractions[12]	1.0	-
+PrioCheckInQueue	AverageQueueTime	2.1370609743055557	min
+PrioCheckInQueue	NumberReneged	0.0	-
+
+PrioSecurityQueue	StateTimes[None]	240.0	min
+PrioSecurityQueue	TotalTime	240.0	min
+PrioSecurityQueue	NumberAdded	354.0	-
+PrioSecurityQueue	NumberProcessed	354.0	-
+PrioSecurityQueue	QueueLengthAverage	0.30415747361111045	-
+PrioSecurityQueue	QueueLengthStandardDeviation	0.5833798306438625	-
+PrioSecurityQueue	QueueLengthMinimum	0.0	-
+PrioSecurityQueue	QueueLengthMaximum	3.0	-
+PrioSecurityQueue	QueueLengthTimes[0]	181.72953733333347	min
+PrioSecurityQueue	QueueLengthTimes[1]	44.258159299999896	min
+PrioSecurityQueue	QueueLengthTimes[2]	13.297275733333281	min
+PrioSecurityQueue	QueueLengthTimes[3]	0.7150276333333523	min
+PrioSecurityQueue	QueueLengthFractions[0]	0.7572064055555561	-
+PrioSecurityQueue	QueueLengthFractions[1]	0.18440899708333292	-
+PrioSecurityQueue	QueueLengthFractions[2]	0.055405315555555334	-
+PrioSecurityQueue	QueueLengthFractions[3]	0.002979281805555634	-
+PrioSecurityQueue	QueueLengthCumulativeFractions[0]	0.7572064055555561	-
+PrioSecurityQueue	QueueLengthCumulativeFractions[1]	0.941615402638889	-
+PrioSecurityQueue	QueueLengthCumulativeFractions[2]	0.9970207181944444	-
+PrioSecurityQueue	QueueLengthCumulativeFractions[3]	1.0	-
+PrioSecurityQueue	AverageQueueTime	0.20620845668549861	min
+PrioSecurityQueue	NumberReneged	0.0	-
+
+*** Server ***
+
+BoardingGate1	StateTimes[Breakdown]	0.0	min
+BoardingGate1	StateTimes[Idle]	65.23156305	min
+BoardingGate1	StateTimes[Maintenance]	0.0	min
+BoardingGate1	StateTimes[Stopped]	0.0	min
+BoardingGate1	StateTimes[Working]	174.76843694999997	min
+BoardingGate1	TotalTime	240.0	min
+BoardingGate1	Utilisation	0.7282018206249999	-
+BoardingGate1	Commitment	0.728201820625	-
+BoardingGate1	Availability	1.0	-
+BoardingGate1	Reliability	1.0	-
+BoardingGate1	NumberAdded	424.0	-
+BoardingGate1	NumberProcessed	423.0	-
+
+BoardingGate2	StateTimes[Breakdown]	0.0	min
+BoardingGate2	StateTimes[Idle]	85.63612408333333	min
+BoardingGate2	StateTimes[Maintenance]	0.0	min
+BoardingGate2	StateTimes[Stopped]	0.0	min
+BoardingGate2	StateTimes[Working]	154.36387591666664	min
+BoardingGate2	TotalTime	240.0	min
+BoardingGate2	Utilisation	0.6431828163194444	-
+BoardingGate2	Commitment	0.6431828163194444	-
+BoardingGate2	Availability	1.0	-
+BoardingGate2	Reliability	1.0	-
+BoardingGate2	NumberAdded	388.0	-
+BoardingGate2	NumberProcessed	387.0	-
+
+BoardingGate3	StateTimes[Breakdown]	0.0	min
+BoardingGate3	StateTimes[Idle]	123.07440113333332	min
+BoardingGate3	StateTimes[Maintenance]	0.0	min
+BoardingGate3	StateTimes[Stopped]	0.0	min
+BoardingGate3	StateTimes[Working]	116.92559886666666	min
+BoardingGate3	TotalTime	240.0	min
+BoardingGate3	Utilisation	0.4871899952777778	-
+BoardingGate3	Commitment	0.48718999527777784	-
+BoardingGate3	Availability	1.0	-
+BoardingGate3	Reliability	1.0	-
+BoardingGate3	NumberAdded	294.0	-
+BoardingGate3	NumberProcessed	293.0	-
+
+EcoDesk1	StateTimes[Breakdown]	0.0	min
+EcoDesk1	StateTimes[Idle]	20.4123053	min
+EcoDesk1	StateTimes[Maintenance]	0.0	min
+EcoDesk1	StateTimes[Stopped]	0.0	min
+EcoDesk1	StateTimes[Working]	219.58769470000001	min
+EcoDesk1	TotalTime	240.0	min
+EcoDesk1	Utilisation	0.9149487279166667	-
+EcoDesk1	Commitment	0.9149487279166667	-
+EcoDesk1	Availability	1.0	-
+EcoDesk1	Reliability	1.0	-
+EcoDesk1	NumberAdded	78.0	-
+EcoDesk1	NumberProcessed	77.0	-
+
+EcoDesk2	StateTimes[Breakdown]	0.0	min
+EcoDesk2	StateTimes[Idle]	35.849600949999996	min
+EcoDesk2	StateTimes[Maintenance]	0.0	min
+EcoDesk2	StateTimes[Stopped]	0.0	min
+EcoDesk2	StateTimes[Working]	204.15039905	min
+EcoDesk2	TotalTime	240.0	min
+EcoDesk2	Utilisation	0.8506266627083333	-
+EcoDesk2	Commitment	0.8506266627083333	-
+EcoDesk2	Availability	1.0	-
+EcoDesk2	Reliability	1.0	-
+EcoDesk2	NumberAdded	73.0	-
+EcoDesk2	NumberProcessed	72.0	-
+
+EcoDesk3	StateTimes[Breakdown]	0.0	min
+EcoDesk3	StateTimes[Idle]	40.222934366666664	min
+EcoDesk3	StateTimes[Maintenance]	0.0	min
+EcoDesk3	StateTimes[Stopped]	0.0	min
+EcoDesk3	StateTimes[Working]	199.7770656333333	min
+EcoDesk3	TotalTime	240.0	min
+EcoDesk3	Utilisation	0.8324044401388888	-
+EcoDesk3	Commitment	0.8324044401388889	-
+EcoDesk3	Availability	1.0	-
+EcoDesk3	Reliability	1.0	-
+EcoDesk3	NumberAdded	66.0	-
+EcoDesk3	NumberProcessed	65.0	-
+
+EcoDesk4	StateTimes[Breakdown]	0.0	min
+EcoDesk4	StateTimes[Idle]	45.653230183333335	min
+EcoDesk4	StateTimes[Maintenance]	0.0	min
+EcoDesk4	StateTimes[Stopped]	0.0	min
+EcoDesk4	StateTimes[Working]	194.34676981666664	min
+EcoDesk4	TotalTime	240.0	min
+EcoDesk4	Utilisation	0.8097782075694444	-
+EcoDesk4	Commitment	0.8097782075694444	-
+EcoDesk4	Availability	1.0	-
+EcoDesk4	Reliability	1.0	-
+EcoDesk4	NumberAdded	70.0	-
+EcoDesk4	NumberProcessed	69.0	-
+
+EcoDesk5	StateTimes[Breakdown]	0.0	min
+EcoDesk5	StateTimes[Idle]	55.11178176666667	min
+EcoDesk5	StateTimes[Maintenance]	0.0	min
+EcoDesk5	StateTimes[Stopped]	0.0	min
+EcoDesk5	StateTimes[Working]	184.8882182333333	min
+EcoDesk5	TotalTime	240.0	min
+EcoDesk5	Utilisation	0.7703675759722222	-
+EcoDesk5	Commitment	0.7703675759722222	-
+EcoDesk5	Availability	1.0	-
+EcoDesk5	Reliability	1.0	-
+EcoDesk5	NumberAdded	65.0	-
+EcoDesk5	NumberProcessed	64.0	-
+
+EcoDesk6	StateTimes[Breakdown]	0.0	min
+EcoDesk6	StateTimes[Idle]	70.73610359999999	min
+EcoDesk6	StateTimes[Maintenance]	0.0	min
+EcoDesk6	StateTimes[Stopped]	0.0	min
+EcoDesk6	StateTimes[Working]	169.2638964	min
+EcoDesk6	TotalTime	240.0	min
+EcoDesk6	Utilisation	0.7052662350000001	-
+EcoDesk6	Commitment	0.7052662350000001	-
+EcoDesk6	Availability	1.0	-
+EcoDesk6	Reliability	1.0	-
+EcoDesk6	NumberAdded	63.0	-
+EcoDesk6	NumberProcessed	62.0	-
+
+EcoDesk7	StateTimes[Breakdown]	0.0	min
+EcoDesk7	StateTimes[Idle]	79.49358748333333	min
+EcoDesk7	StateTimes[Maintenance]	0.0	min
+EcoDesk7	StateTimes[Stopped]	0.0	min
+EcoDesk7	StateTimes[Working]	160.50641251666667	min
+EcoDesk7	TotalTime	240.0	min
+EcoDesk7	Utilisation	0.6687767188194444	-
+EcoDesk7	Commitment	0.6687767188194444	-
+EcoDesk7	Availability	1.0	-
+EcoDesk7	Reliability	1.0	-
+EcoDesk7	NumberAdded	56.0	-
+EcoDesk7	NumberProcessed	55.0	-
+
+EcoDesk8	StateTimes[Breakdown]	0.0	min
+EcoDesk8	StateTimes[Idle]	107.84160431666666	min
+EcoDesk8	StateTimes[Maintenance]	0.0	min
+EcoDesk8	StateTimes[Stopped]	0.0	min
+EcoDesk8	StateTimes[Working]	132.15839568333334	min
+EcoDesk8	TotalTime	240.0	min
+EcoDesk8	Utilisation	0.5506599820138889	-
+EcoDesk8	Commitment	0.5506599820138889	-
+EcoDesk8	Availability	1.0	-
+EcoDesk8	Reliability	1.0	-
+EcoDesk8	NumberAdded	47.0	-
+EcoDesk8	NumberProcessed	46.0	-
+
+EcoDesk9	StateTimes[Breakdown]	0.0	min
+EcoDesk9	StateTimes[Idle]	125.05800781666667	min
+EcoDesk9	StateTimes[Maintenance]	0.0	min
+EcoDesk9	StateTimes[Stopped]	0.0	min
+EcoDesk9	StateTimes[Working]	114.94199218333333	min
+EcoDesk9	TotalTime	240.0	min
+EcoDesk9	Utilisation	0.47892496743055557	-
+EcoDesk9	Commitment	0.47892496743055557	-
+EcoDesk9	Availability	1.0	-
+EcoDesk9	Reliability	1.0	-
+EcoDesk9	NumberAdded	42.0	-
+EcoDesk9	NumberProcessed	41.0	-
+
+EcoDesk10	StateTimes[Breakdown]	0.0	min
+EcoDesk10	StateTimes[Idle]	27.783203133333334	min
+EcoDesk10	StateTimes[Maintenance]	0.0	min
+EcoDesk10	StateTimes[Stopped]	0.0	min
+EcoDesk10	StateTimes[Working]	212.21679686666667	min
+EcoDesk10	TotalTime	240.0	min
+EcoDesk10	Utilisation	0.8842366536111111	-
+EcoDesk10	Commitment	0.8842366536111111	-
+EcoDesk10	Availability	1.0	-
+EcoDesk10	Reliability	1.0	-
+EcoDesk10	NumberAdded	75.0	-
+EcoDesk10	NumberProcessed	74.0	-
+
+EcoDesk11	StateTimes[Breakdown]	0.0	min
+EcoDesk11	StateTimes[Idle]	30.126238649999998	min
+EcoDesk11	StateTimes[Maintenance]	0.0	min
+EcoDesk11	StateTimes[Stopped]	0.0	min
+EcoDesk11	StateTimes[Working]	209.87376134999997	min
+EcoDesk11	TotalTime	240.0	min
+EcoDesk11	Utilisation	0.8744740056249999	-
+EcoDesk11	Commitment	0.874474005625	-
+EcoDesk11	Availability	1.0	-
+EcoDesk11	Reliability	1.0	-
+EcoDesk11	NumberAdded	75.0	-
+EcoDesk11	NumberProcessed	74.0	-
+
+EcoDesk12	StateTimes[Breakdown]	0.0	min
+EcoDesk12	StateTimes[Idle]	28.753904533333333	min
+EcoDesk12	StateTimes[Maintenance]	0.0	min
+EcoDesk12	StateTimes[Stopped]	0.0	min
+EcoDesk12	StateTimes[Working]	211.24609546666667	min
+EcoDesk12	TotalTime	240.0	min
+EcoDesk12	Utilisation	0.8801920644444444	-
+EcoDesk12	Commitment	0.8801920644444444	-
+EcoDesk12	Availability	1.0	-
+EcoDesk12	Reliability	1.0	-
+EcoDesk12	NumberAdded	77.0	-
+EcoDesk12	NumberProcessed	76.0	-
+
+PrioDesk1	StateTimes[Breakdown]	0.0	min
+PrioDesk1	StateTimes[Idle]	13.2428976	min
+PrioDesk1	StateTimes[Maintenance]	0.0	min
+PrioDesk1	StateTimes[Stopped]	0.0	min
+PrioDesk1	StateTimes[Working]	226.75710239999998	min
+PrioDesk1	TotalTime	240.0	min
+PrioDesk1	Utilisation	0.9448212599999999	-
+PrioDesk1	Commitment	0.94482126	-
+PrioDesk1	Availability	1.0	-
+PrioDesk1	Reliability	1.0	-
+PrioDesk1	NumberAdded	131.0	-
+PrioDesk1	NumberProcessed	130.0	-
+
+PrioDesk2	StateTimes[Breakdown]	0.0	min
+PrioDesk2	StateTimes[Idle]	23.536728733333334	min
+PrioDesk2	StateTimes[Maintenance]	0.0	min
+PrioDesk2	StateTimes[Stopped]	0.0	min
+PrioDesk2	StateTimes[Working]	216.46327126666665	min
+PrioDesk2	TotalTime	240.0	min
+PrioDesk2	Utilisation	0.9019302969444444	-
+PrioDesk2	Commitment	0.9019302969444445	-
+PrioDesk2	Availability	1.0	-
+PrioDesk2	Reliability	1.0	-
+PrioDesk2	NumberAdded	128.0	-
+PrioDesk2	NumberProcessed	127.0	-
+
+PrioDesk3	StateTimes[Breakdown]	0.0	min
+PrioDesk3	StateTimes[Idle]	30.294053783333332	min
+PrioDesk3	StateTimes[Maintenance]	0.0	min
+PrioDesk3	StateTimes[Stopped]	0.0	min
+PrioDesk3	StateTimes[Working]	209.70594621666666	min
+PrioDesk3	TotalTime	240.0	min
+PrioDesk3	Utilisation	0.8737747759027777	-
+PrioDesk3	Commitment	0.8737747759027777	-
+PrioDesk3	Availability	1.0	-
+PrioDesk3	Reliability	1.0	-
+PrioDesk3	NumberAdded	121.0	-
+PrioDesk3	NumberProcessed	120.0	-
+
+PrioLane1	StateTimes[Breakdown]	0.0	min
+PrioLane1	StateTimes[Idle]	34.26734455	min
+PrioLane1	StateTimes[Maintenance]	0.0	min
+PrioLane1	StateTimes[Stopped]	0.0	min
+PrioLane1	StateTimes[Working]	205.73265544999998	min
+PrioLane1	TotalTime	240.0	min
+PrioLane1	Utilisation	0.8572193977083332	-
+PrioLane1	Commitment	0.8572193977083333	-
+PrioLane1	Availability	1.0	-
+PrioLane1	Reliability	1.0	-
+PrioLane1	NumberAdded	152.0	-
+PrioLane1	NumberProcessed	151.0	-
+
+PrioLane2	StateTimes[Breakdown]	0.0	min
+PrioLane2	StateTimes[Idle]	47.32174718333333	min
+PrioLane2	StateTimes[Maintenance]	0.0	min
+PrioLane2	StateTimes[Stopped]	0.0	min
+PrioLane2	StateTimes[Working]	192.67825281666666	min
+PrioLane2	TotalTime	240.0	min
+PrioLane2	Utilisation	0.8028260534027777	-
+PrioLane2	Commitment	0.8028260534027778	-
+PrioLane2	Availability	1.0	-
+PrioLane2	Reliability	1.0	-
+PrioLane2	NumberAdded	144.0	-
+PrioLane2	NumberProcessed	143.0	-
+
+PrioLane3	StateTimes[Breakdown]	0.0	min
+PrioLane3	StateTimes[Idle]	60.52004181666666	min
+PrioLane3	StateTimes[Maintenance]	0.0	min
+PrioLane3	StateTimes[Stopped]	0.0	min
+PrioLane3	StateTimes[Working]	179.4799581833333	min
+PrioLane3	TotalTime	240.0	min
+PrioLane3	Utilisation	0.7478331590972221	-
+PrioLane3	Commitment	0.7478331590972223	-
+PrioLane3	Availability	1.0	-
+PrioLane3	Reliability	1.0	-
+PrioLane3	NumberAdded	134.0	-
+PrioLane3	NumberProcessed	133.0	-
+
+RegLane1	StateTimes[Breakdown]	0.0	min
+RegLane1	StateTimes[Idle]	43.013683799999995	min
+RegLane1	StateTimes[Maintenance]	0.0	min
+RegLane1	StateTimes[Stopped]	0.0	min
+RegLane1	StateTimes[Working]	196.9863162	min
+RegLane1	TotalTime	240.0	min
+RegLane1	Utilisation	0.8207763175	-
+RegLane1	Commitment	0.8207763175	-
+RegLane1	Availability	1.0	-
+RegLane1	Reliability	1.0	-
+RegLane1	NumberAdded	148.0	-
+RegLane1	NumberProcessed	147.0	-
+
+RegLane2	StateTimes[Breakdown]	0.0	min
+RegLane2	StateTimes[Idle]	58.489847149999996	min
+RegLane2	StateTimes[Maintenance]	0.0	min
+RegLane2	StateTimes[Stopped]	0.0	min
+RegLane2	StateTimes[Working]	181.51015285	min
+RegLane2	TotalTime	240.0	min
+RegLane2	Utilisation	0.7562923035416667	-
+RegLane2	Commitment	0.7562923035416667	-
+RegLane2	Availability	1.0	-
+RegLane2	Reliability	1.0	-
+RegLane2	NumberAdded	136.0	-
+RegLane2	NumberProcessed	135.0	-
+
+RegLane3	StateTimes[Breakdown]	0.0	min
+RegLane3	StateTimes[Idle]	60.65403561666666	min
+RegLane3	StateTimes[Maintenance]	0.0	min
+RegLane3	StateTimes[Stopped]	0.0	min
+RegLane3	StateTimes[Working]	179.34596438333332	min
+RegLane3	TotalTime	240.0	min
+RegLane3	Utilisation	0.7472748515972222	-
+RegLane3	Commitment	0.7472748515972223	-
+RegLane3	Availability	1.0	-
+RegLane3	Reliability	1.0	-
+RegLane3	NumberAdded	134.0	-
+RegLane3	NumberProcessed	133.0	-
+
+RegLane4	StateTimes[Breakdown]	0.0	min
+RegLane4	StateTimes[Idle]	85.53044938333332	min
+RegLane4	StateTimes[Maintenance]	0.0	min
+RegLane4	StateTimes[Stopped]	0.0	min
+RegLane4	StateTimes[Working]	154.46955061666668	min
+RegLane4	TotalTime	240.0	min
+RegLane4	Utilisation	0.6436231275694445	-
+RegLane4	Commitment	0.6436231275694444	-
+RegLane4	Availability	1.0	-
+RegLane4	Reliability	1.0	-
+RegLane4	NumberAdded	115.0	-
+RegLane4	NumberProcessed	114.0	-
+
+RegLane5	StateTimes[Breakdown]	0.0	min
+RegLane5	StateTimes[Idle]	108.37674931666666	min
+RegLane5	StateTimes[Maintenance]	0.0	min
+RegLane5	StateTimes[Stopped]	0.0	min
+RegLane5	StateTimes[Working]	131.62325068333334	min
+RegLane5	TotalTime	240.0	min
+RegLane5	Utilisation	0.5484302111805556	-
+RegLane5	Commitment	0.5484302111805557	-
+RegLane5	Availability	1.0	-
+RegLane5	Reliability	1.0	-
+RegLane5	NumberAdded	98.0	-
+RegLane5	NumberProcessed	97.0	-
+
+RegLane6	StateTimes[Breakdown]	0.0	min
+RegLane6	StateTimes[Idle]	132.42270488333332	min
+RegLane6	StateTimes[Maintenance]	0.0	min
+RegLane6	StateTimes[Stopped]	0.0	min
+RegLane6	StateTimes[Working]	107.57729511666666	min
+RegLane6	TotalTime	240.0	min
+RegLane6	Utilisation	0.4482387296527778	-
+RegLane6	Commitment	0.4482387296527778	-
+RegLane6	Availability	1.0	-
+RegLane6	Reliability	1.0	-
+RegLane6	NumberAdded	80.0	-
+RegLane6	NumberProcessed	79.0	-
+
+*** SimEntity ***
+
+Passenger	StateTimes[None]	240.0	min
+Passenger	TotalTime	240.0	min
+Passenger	PaxClass	0.0	-
+Passenger	tArrive	0.0	min
+Passenger	tInCIQ	0.0	min
+Passenger	tOutCI	0.0	min
+Passenger	tInSecQ	0.0	min
+Passenger	tOutSec	0.0	min
+Passenger	tInGateQ	0.0	min
+
+*** Statistics ***
+
+CycleTimeEconomy	StateTimes[None]	240.0	min
+CycleTimeEconomy	TotalTime	240.0	min
+CycleTimeEconomy	NumberAdded	760.0	-
+CycleTimeEconomy	NumberProcessed	760.0	-
+CycleTimeEconomy	SampleMinimum	10.506677999999996	min
+CycleTimeEconomy	SampleMaximum	16.10245101666666	min
+CycleTimeEconomy	SampleAverage	12.949414362324573	min
+CycleTimeEconomy	SampleStandardDeviation	0.9811117892876954	min
+CycleTimeEconomy	TimeAverage	12.851956914847213	min
+CycleTimeEconomy	TimeStandardDeviation	0.9813514309933573	min
+
+CycleTimePriority	StateTimes[None]	240.0	min
+CycleTimePriority	TotalTime	240.0	min
+CycleTimePriority	NumberAdded	343.0	-
+CycleTimePriority	NumberProcessed	343.0	-
+CycleTimePriority	SampleMinimum	10.148997666666673	min
+CycleTimePriority	SampleMaximum	20.13188318333333	min
+CycleTimePriority	SampleAverage	14.162735776627803	min
+CycleTimePriority	SampleStandardDeviation	2.16718441141894	min
+CycleTimePriority	TimeAverage	13.806140093829555	min
+CycleTimePriority	TimeStandardDeviation	2.164311629415667	min
+

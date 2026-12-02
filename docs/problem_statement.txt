@@ -1,1 +1,54 @@
-[TODO] File soal belum ada di folder proyek. Tempel isi problem statement FP di sini.
+FINAL GROUP PROJECT (ALL groups must upload on 3 December 2026)
+
+Note:
+- Parameters that are required to run simulation but not explicitly mentioned in Problem Statement must be decided rationally by the group and clearly mentioned in the ADDITIONAL PARAMETERS DECIDED BY THE GROUP section in the report and presentation.
+
+1. Background & Problem Statement
+Modern airport passenger terminals experience congestion during peak hours, particularly at check-in counters and security screening checkpoints. Long queues lead to missed flights, passenger dissatisfaction, and underutilized terminal resources.
+
+Your team's objective is to build a discrete-event simulation (DES) model of a single-terminal departure process (Existing system) using JaamSim. The model must replicate passenger arrivals, queuing behavior, service resource allocation, and bottlenecks. Once the baseline (Existing system) model is validated, the team must propose and evaluate two structural "what-if" scenarios (Proposed systems) (e.g., reallocation of check-in desks, dynamic queue management, or fast-track priority lanes) to minimize average cycle time and queue length.
+
+2. System Boundaries & Process Flow
+The simulation model covers the departure passenger journey from terminal entry to boarding gate:
+1. Passenger Arrival: Passengers arrive at the terminal lobby ahead of their scheduled departure time.
+2. Check-in / Bag Drop: Passengers queue for airline check-in counters to verify documents and drop luggage.
+3. Security Screening Checkpoint: Passengers pass through metal detectors and baggage X-ray scanners.
+4. Boarding Lounge & Gate: Passengers wait in the lounge before final boarding pass verification and aircraft boarding.
+
+3. Detailed Operational Data & Parameters
+The model will simulate a 4-hour peak operational window. Use the following stochastic parameters for your JaamSim entity generators and servers:
+
+A. Passenger Generation & Attributes
+Base Inter-arrival Time: Exponential distribution with a mean of 12 seconds.
+
+Passenger Classes:
+Economy Class (70%): Standard check-in and regular security queue.
+Business Class / Priority (30%): Fast-track check-in and dedicated priority security lane.
+
+B. Station Capacities and Service Times (Existing system)
+| Process Station    | Resource Units Available | Passenger Class | Service Time Distribution (Minutes) |
+|--------------------|--------------------------|-----------------|-------------------------------------|
+| Check-in Desks     | 1 Economy Desks          | Economy         | Triangular(1.5, 2.5, 4.5)           |
+|                    | 1 Priority Desks         | Priority        | Triangular(1.0, 1.5, 2.5)           |
+| Security Screening | 2 Regular Lanes          | Economy         | Triangular(0.8, 1.2, 2.0)           |
+|                    | 2 Regular Lanes          | Priority Lane   | Triangular(0.8, 1.2, 2.0)           |
+| Boarding Gates     | 2 Active Gates           | All Classes     | Exponential(0.4) per passenger      |
+
+4. JaamSim Model Implementation Guide
+When constructing the simulation in JaamSim, utilize the following core object classes:
+- EntityGenerator: Generates passenger entities with custom labels (Class = Economy / Priority).
+- Queue: Manages waiting lines in front of check-in and security counters. Set queue discipline to FIFO (First-In, First-Out).
+- Server: Simulates processing time at desks and security scanners. Link them directly to corresponding Queue objects.
+- Branch or Router: Splits passenger flow based on ticket class probabilities.
+- EntityConveyor / SimEntity: Defines visual movement through the departure terminal layout.
+
+5. Expected Deliverables (upload at MyITSClassRoom):
+1. Three JaamSim Configuration File (.cfg): Fully functional simulation model file containing the baseline and scenario configurations. --> 1 Existing system and 2 proposed systems.
+2. Log files that are used in analysis of each system.
+3. Project Report Document (Max. 15 Pages): Documenting problem formulation, conceptual layout, parameter justification, verification results, scenario analysis, and managerial recommendations.
+4. Presentation file: A slide summary highlighting bottlenecks identified through simulation output metrics (Max. 15 Pages).
+
+Notes:
+1. Put the names of all members of the group in a separate (*.doc or *.txt) file.
+2. Use appropriate name for each file.
+3. To avoid excessive number of file, please zip the files based on their cluster.
