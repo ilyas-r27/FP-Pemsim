@@ -21,7 +21,8 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as L
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'report', 'FP_Airport_Simulation_Analysis.xlsx')
+import sys
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'report', 'FP_Airport_Simulation_Analysis.xlsx')
 
 MODELS = {
     'A': dict(folder='A_existing', cfg='Existing_System', label='A - Existing', sheet='Model A',
@@ -181,63 +182,133 @@ def read_rep(path):
     return pd.DataFrame(rows, columns=['class', 'object', 'output', 'value'])
 
 
-per_rep = pd.read_csv(os.path.join(ROOT, 'replications', 'results', 'kpi_per_replication.csv'))
+REP_MARK = re.compile(r'#####\s*SCENARIO\s+\d+\s*-\s*REPLICATION\s+(\d+)\s*#####')
+
+
+def read_log_reps(path):
+    """{rep: DataFrame} for a JaamSim log holding several replications."""
+    out, rep, header, rows = {}, 1, None, []
+
+    def flush():
+        if header is not None:
+            df = pd.DataFrame(rows, columns=header)
+            for c in df.columns:
+                if c != 'this.obj':
+                    df[c] = pd.to_numeric(df[c], errors='coerce')
+            out[rep] = df
+    with open(path, encoding='utf-8', errors='replace') as f:
+        for line in f.read().splitlines():
+            mk = REP_MARK.search(line)
+            if mk:
+                flush()
+                rep, header, rows = int(mk.group(1)), None, []
+            elif line.startswith('this.SimTime'):
+                header = line.split('\t')
+            elif header is not None and line.strip():
+                rows.append(line.split('\t'))
+    flush()
+    return out
+
+
+def read_rep_reps(path):
+    rows, rep, section_name = [], 1, None
+    with open(path, encoding='utf-8', errors='replace') as f:
+        for line in f.read().splitlines():
+            mk = REP_MARK.search(line)
+            if mk:
+                rep, section_name = int(mk.group(1)), None
+                continue
+            if line.startswith('***'):
+                section_name = line.strip('* ').strip()
+                continue
+            p = line.split('\t')
+            if len(p) == 4 and section_name:
+                rows.append([rep, section_name, p[0], p[1], pd.to_numeric(p[2], errors='coerce')])
+    return pd.DataFrame(rows, columns=['rep', 'class', 'object', 'output', 'value'])
+
 
 wb = Workbook()
 wb.remove(wb.active)
 CELLS = {}  # (model key, name) -> cell ref, for cross-sheet links
+RAT, CONC = {}, {}
 
 
 def build_model_sheet(key):
     m = MODELS[key]
     ws = wb.create_sheet(m['sheet'])
     base = os.path.join(ROOT, 'models', m['folder'], m['cfg'])
+    rbase = os.path.join(ROOT, 'replications', m['folder'], m['cfg'] + '_10rep')
     pax_h, pax = read_log(base + '-PassengerLogger.log')
     q_h, q = read_log(base + '-QueueLogger.log')
     a_h, arr = read_log(base + '-ArrivalLogger.log')
     rep = read_rep(base + '.rep')
+    rep_pax = read_log_reps(rbase + '-PassengerLogger.log')
+    rep_q = read_log_reps(rbase + '-QueueLogger.log')
+    rep_arr = read_log_reps(rbase + '-ArrivalLogger.log')
+    rep_rep = read_rep_reps(rbase + '.rep')
     ref = {}
 
-    # ----- raw data blocks (right side) -----
-    RAW_ROW = 4                    # block title row; original header +1; friendly header +2; data from +3
-    D0 = RAW_ROW + 3
-    pc = 13                        # column M
-    qc = pc + 11 + 2 + 1           # passenger (11) + 2 helper columns + 1 gap
-    ac = qc + 8 + 1
-    blocks = [(pc, 'Raw data: PassengerLogger.log (one row per passenger who reached the gate)', pax_h, PAX_HEAD, pax),
-              (qc, 'Raw data: QueueLogger.log (sampled every 1 min)', q_h, QUEUE_HEAD, q),
-              (ac, 'Raw data: ArrivalLogger.log (one row per arrival)', a_h, ARR_HEAD, arr)]
-    for col, title, orig, friendly, df in blocks:
-        section(ws, f'{L(col)}{RAW_ROW}', title)
-        for j, h in enumerate(orig):
-            c = ws.cell(RAW_ROW + 1, col + j, h)
-            c.font = F_NOTE
-        header(ws, RAW_ROW + 2, col, friendly)
-        for i, row in enumerate(df.itertuples(index=False)):
-            for j, v in enumerate(row):
-                c = ws.cell(D0 + i, col + j, v)
-                c.font = F_BASE
-                if j != 1 and isinstance(v, float):
-                    c.number_format = NUM3 if j not in (2,) else '0'
-        for j in range(len(friendly)):
+    # ----- raw data (right side): one table per run, stacked top to bottom -----
+    pc = 13                        # column M: PassengerLogger
+    qc = pc + 11 + 1               # QueueLogger
+    ac = qc + 8 + 1                # ArrivalLogger
+    hc = ac + 3 + 1                # hidden chart helper
+    for col, n in ((pc, 11), (qc, 8), (ac, 3)):
+        for j in range(n):
             ws.column_dimensions[L(col + j)].width = 13 if j != 1 else 19
-        ws.column_dimensions[L(col + len(friendly))].width = 3
-    nP, nQ, nA = len(pax), len(q), len(arr)
-    P = lambda j: f'${L(pc + j)}${D0}:${L(pc + j)}${D0 + nP - 1}'   # passenger column range
-    Q = lambda j: f'${L(qc + j)}${D0}:${L(qc + j)}${D0 + nQ - 1}'
-    A_ = lambda j: f'${L(ac + j)}${D0}:${L(ac + j)}${D0 + nA - 1}'
+        ws.column_dimensions[L(col + n)].width = 3
 
-    # helper columns for the scatter chart (cycle time split by class)
-    hc = pc + 11
-    header(ws, RAW_ROW + 2, hc, ['CT Economy (chart helper)', 'CT Priority (chart helper)'])
-    ws.cell(RAW_ROW + 1, hc, 'Helper: cycle time per class, #N/A for the other class').font = F_NOTE
+    def raw_block(top, title, pax_df, q_df, arr_df, orig):
+        """Write one run (3 logs side by side). Returns (data_row, rangers, next_top)."""
+        ws.cell(top, pc, title).font = Font(name=FONT, size=13, bold=True, color='FFFFFF')
+        for c in range(pc, ac + 3):
+            ws.cell(top, c).fill = FILL_HEAD
+        d0 = top + 4
+        for col, name, heads, oh, df in ((pc, 'PassengerLogger.log (one row per passenger who reached the gate)',
+                                          PAX_HEAD, orig[0], pax_df),
+                                         (qc, 'QueueLogger.log (sampled every 1 min)', QUEUE_HEAD, orig[1], q_df),
+                                         (ac, 'ArrivalLogger.log (one row per arrival)', ARR_HEAD, orig[2], arr_df)):
+            section(ws, f'{L(col)}{top + 1}', name)
+            for j, h in enumerate(oh):
+                ws.cell(top + 2, col + j, h).font = F_NOTE
+            header(ws, top + 3, col, heads)
+            for i, row in enumerate(df.itertuples(index=False)):
+                for j, v in enumerate(row):
+                    c = ws.cell(d0 + i, col + j, v)
+                    c.font = F_BASE
+                    if j != 1 and isinstance(v, float):
+                        c.number_format = '0' if (col == pc and j == 2) or (col == ac and j == 2) or col == qc and j else NUM3
+        n = (len(pax_df), len(q_df), len(arr_df))
+        rngs = dict(
+            P=lambda j, n=n[0]: f'${L(pc + j)}${d0}:${L(pc + j)}${d0 + n - 1}',
+            Q=lambda j, n=n[1]: f'${L(qc + j)}${d0}:${L(qc + j)}${d0 + n - 1}',
+            A=lambda j, n=n[2]: f'${L(ac + j)}${d0}:${L(ac + j)}${d0 + n - 1}',
+            n=n)
+        return d0, rngs, d0 + max(n) + 3
+
+    orig = (pax_h, q_h, a_h)
+    RAW_ROW = 4
+    D0, R0, nxt = raw_block(RAW_ROW, f"Single run (seed 1): models/{m['folder']}/", pax, q, arr, orig)
+    P, Q, A_ = R0['P'], R0['Q'], R0['A']
+    ref['D0'] = D0
+    nP, nQ, nA = R0['n']
+    rep_ranges = {}
+    for k in sorted(rep_pax):
+        _, rg, nxt = raw_block(nxt, f"Replication {k} (seed {k}): replications/{m['folder']}/"
+                                    + ('  (identical to the single run)' if k == 1 else ''),
+                               rep_pax[k], rep_q[k], rep_arr[k], orig)
+        rep_ranges[k] = rg
+
+    # hidden helper columns for the scatter chart (cycle time split by class; #N/A = not plotted)
+    ws.cell(RAW_ROW + 2, hc, 'Chart helper (hidden): cycle time per class, #N/A for the other class').font = F_NOTE
+    header(ws, RAW_ROW + 3, hc, ['CT Economy', 'CT Priority'])
     cls_col, ct_col = L(pc + 2), L(pc + 4)
     for i in range(nP):
         r = D0 + i
         ws.cell(r, hc, f'=IF({cls_col}{r}=1,{ct_col}{r},NA())').number_format = NUM3
         ws.cell(r, hc + 1, f'=IF({cls_col}{r}=2,{ct_col}{r},NA())').number_format = NUM3
-        ws.cell(r, hc).font = ws.cell(r, hc + 1).font = F_BASE
-    ws.column_dimensions[L(hc)].width = ws.column_dimensions[L(hc + 1)].width = 13
+    ws.column_dimensions[L(hc)].hidden = True
+    ws.column_dimensions[L(hc + 1)].hidden = True
 
     # ----- left side -----
     ws.column_dimensions['A'].width = 36
@@ -247,8 +318,8 @@ def build_model_sheet(key):
     ws.column_dimensions['L'].width = 3
     ws['A1'].value, ws['A1'].font = m['title'], F_TITLE
     ws['A2'].value, ws['A2'].font = m['desc'], F_BASE
-    note(ws, 'A3', 'Blue = value copied from JaamSim output (.cfg / .rep / replication CSV); black = Excel formula '
-                   'on the raw log data to the right (from column M).')
+    note(ws, 'A3', 'Blue = value copied from JaamSim output (.cfg / .rep); black = Excel formula on the raw log '
+                   'tables to the right (from column M): single run first, then replications 1 to 10 below it.')
 
     r = 5
     section(ws, f'A{r}', '1. System setup')
@@ -357,7 +428,7 @@ def build_model_sheet(key):
     c1 = ScatterChart()
     xq = Reference(ws, min_col=qc, min_row=D0, max_row=D0 + nQ - 1)
     for j in range(5):
-        s = Series(Reference(ws, min_col=qc + 1 + j, min_row=RAW_ROW + 2, max_row=D0 + nQ - 1), xq,
+        s = Series(Reference(ws, min_col=qc + 1 + j, min_row=RAW_ROW + 3, max_row=D0 + nQ - 1), xq,
                    title_from_data=True)
         s.marker.symbol = 'none'
         s.smooth = False
@@ -379,6 +450,7 @@ def build_model_sheet(key):
         s.marker.graphicalProperties.line.solidFill = color
         s.graphicalProperties.line.noFill = True
         c2.series.append(s)
+    c2.visible_cells_only = False
     tidy(c2, 'Cycle time of each passenger', 'Time the passenger reached the gate (min)', 'Cycle time (min)')
     c2.x_axis.scaling.min, c2.x_axis.scaling.max = 0, 240
     c2.y_axis.scaling.min = 0
@@ -395,7 +467,7 @@ def build_model_sheet(key):
 
     c4 = ScatterChart()
     for j, color in ((6, '2A78D6'), (7, '1BAF7A')):
-        s = Series(Reference(ws, min_col=qc + j, min_row=RAW_ROW + 2, max_row=D0 + nQ - 1), xq,
+        s = Series(Reference(ws, min_col=qc + j, min_row=RAW_ROW + 3, max_row=D0 + nQ - 1), xq,
                    title_from_data=True)
         s.marker.symbol = 'none'
         s.graphicalProperties.line.solidFill = color
@@ -408,9 +480,9 @@ def build_model_sheet(key):
     # ----- replications -----
     r = r + 34
     section(ws, f'A{r}', '3. Replications (10 independent runs, seed = replication number)')
-    note(ws, f'A{r + 1}', 'Source: replications/ logs (cfg + NumberOfReplications 10, GlobalSubstreamSeed = '
-                          'ReplicationNumber), summarised in replications/results/kpi_per_replication.csv. '
-                          'Replication i uses the same random numbers in A, B and C.')
+    note(ws, f'A{r + 1}', 'Formulas on the raw replication tables to the right (replications/ logs: cfg + '
+                          'NumberOfReplications 10, GlobalSubstreamSeed = ReplicationNumber). Queue columns in blue come '
+                          'from the .rep file. Replication i uses the same random numbers in A, B and C.')
     cols = [('Rep', 'Rep', '0', 1), ('Arrived', 'Arrived', INT, 1), ('Reached gate', 'Departed', INT, 1),
             ('Throughput', 'Throughput %', PCT, 0.01), ('Mean CT all (min)', 'CT all (min)', NUM2, 1),
             ('Mean CT Economy (min)', 'CT Economy (min)', NUM2, 1),
@@ -418,12 +490,19 @@ def build_model_sheet(key):
             ('Total avg queue (pax)', 'Total avg queue (pax)', NUM2, 1),
             ('Max Eco check-in queue', 'Max Eco check-in queue', INT, 1)]
     header(ws, r + 2, 1, [c[0] for c in cols])
-    d = per_rep[per_rep.Model == m['label']].sort_values('Rep')
     r0 = r + 3
-    for i, row in enumerate(d.itertuples(index=False)):
-        for j, (_, src, fmt, scale) in enumerate(cols):
-            v = float(d.iloc[i][src]) * scale
-            put(ws, f'{L(1 + j)}{r0 + i}', int(v) if j == 0 else v, F_INPUT, fmt)
+    for i, k in enumerate(sorted(rep_ranges)):
+        rg, rr = rep_ranges[k], r0 + i
+        R = rep_rep[rep_rep.rep == k]
+        g = lambda obj, out: R[(R.object == obj) & (R.output == out)].value.sum()
+        vals = [k, f"=COUNT({rg['A'](0)})", f"=COUNT({rg['P'](0)})", f'=C{rr}/B{rr}',
+                f"=AVERAGE({rg['P'](4)})", f"=AVERAGEIF({rg['P'](2)},1,{rg['P'](4)})",
+                f"=AVERAGEIF({rg['P'](2)},2,{rg['P'](4)})",
+                R[(R['class'] == 'Queue') & (R.output == 'QueueLengthAverage')].value.sum(),
+                g('EcoCheckInQueue', 'QueueLengthMaximum')]
+        for j, v in enumerate(vals):
+            put(ws, f'{L(1 + j)}{rr}', v, F_INPUT if j in (7, 8) else F_BASE, cols[j][2])
+    d = rep_ranges
     r1 = r0 + len(d) - 1
     ref['rep_rows'] = (r0, r1)
     stats_rows = [('Mean', 'AVERAGE({rng})'), ('Std. deviation', 'STDEV({rng})'),
@@ -519,6 +598,7 @@ def build_rationale():
     lam, eco, prio, rho = f'$B${r + 2}', f'$B${r + 3}', f'$B${r + 4}', f'$B${r + 5}'
 
     t = r + 7
+    RAT.update(ia=f'B{r + 1}', lam=f'B{r + 2}', eco=f'B{r + 3}', rho=f'B{r + 5}', eco_row=t + 1)
     header(ws, t, 1, ['Station', 'Share served', 'Min', 'Mode', 'Max', 'Mean service E[S] (min)',
                       'Arrival rate λ (pax/min)', 'Offered load λ·E[S]', 'Units needed ceil(load/ρ)',
                       'Units in A', 'Units in B and C'])
@@ -750,6 +830,8 @@ def build_conclusion():
             put(ws, f'J{rr}', f'=IF(F{rr}>0,{first},IF(G{rr}<0,{second},"No difference"))', F_BOLD,
                 align=Alignment(horizontal='center'))
             put(ws, f'K{rr}', 'Lower' if better == 'low' else 'Higher', align=Alignment(horizontal='center'))
+            if (a, b) == ('B', 'C') and src == 'CT all (min)':
+                CONC.update(row=rr, col=col, hdr=hdr)
             if (a, b) == ('B', 'C'):
                 for c in 'ABCDEFGHIJK':
                     ws[f'{c}{rr}'].fill = FILL_KEY
@@ -783,14 +865,133 @@ def build_conclusion():
     ws.sheet_view.zoomScale = 90
 
 
+def build_formulas():
+    ws = wb.create_sheet('Formulas')
+    for c, w in zip('ABCDEFG', [5, 30, 38, 40, 34, 24, 52]):
+        ws.column_dimensions[c].width = w
+    ws['A1'].value, ws['A1'].font = 'Formulas used in this workbook', F_TITLE
+    note(ws, 'A2', 'Each value is a live formula on the other tabs, so the worked example always matches the data. '
+                   'Example system: Proposed 1 (B), Economy check-in, unless stated otherwise.')
+    PR, MA, MB, CO = "'Proposal Rationale'!", "'Model A'!", "'Model B'!", "'Conclusion'!"
+    e = RAT['eco_row']
+    b = CELLS['B']
+    rep_col = b['rep_cols']['CT all (min)']
+    rng = f"{MB}{rep_col}{b['rep_rows'][0]}:{rep_col}{b['rep_rows'][1]}"
+    d0 = b['D0']
+    crow, ccol, chdr = CONC['row'], CONC['col'], CONC['hdr']
+    groups = [
+        ('1. Input and capacity', [
+            ('Arrival rate', 'λ = 60 / mean inter-arrival time (s)', '=60/inter_arrival_s', '12 s between arrivals',
+             f'=60/{PR}{RAT["ia"]}', NUM2, 'Passengers per minute.'),
+            ('Arrival rate per class', 'λ_k = p_k · λ', '=λ*share', 'Economy, 70% of passengers',
+             f'={PR}{RAT["lam"]}*{PR}{RAT["eco"]}', NUM2, 'Passengers per minute in that class.'),
+            ('Mean of Triangular(a, m, b)', 'E[S] = (a + m + b) / 3', '=(a+m+b)/3', 'Check-in Triangular(1.5, 2.5, 4.5)',
+             f'=({PR}C{e}+{PR}D{e}+{PR}E{e})/3', NUM3, 'Mean service time (min).'),
+            ('Mean of Exponential(μ)', 'E[S] = μ', '=0.4', 'Boarding gate Exponential(0.4)', 0.4, NUM3,
+             'The parameter of the exponential is its mean.'),
+            ('Offered load', 'a = λ_k · E[S]', '=λ_k*E[S]', 'Economy check-in',
+             f'={PR}G{e}*{PR}F{e}', NUM2, 'Average number of servers that must be busy.'),
+            ('Utilisation (theory)', 'ρ = λ_k · E[S] / c', '=a/c', 'Economy check-in with c = 12 desks (B)',
+             f'={PR}H{e}/{MB}{b["units0"]}', PCT, 'Fraction of time a server is busy.'),
+            ('Stability condition', 'ρ < 1', '=IF(ρ<1,"stable","unstable")', 'Economy check-in with c = 1 desk (A)',
+             f'=IF({PR}H{e}/{MA}{CELLS["A"]["units0"]}<1,"Stable","Unstable (ρ = "&FIXED({PR}H{e}/{MA}{CELLS["A"]["units0"]},2)&")")',
+             None, 'ρ ≥ 1 means the queue grows without limit, as in the existing system.'),
+            ('Servers needed', 'c = ⌈ λ_k · E[S] / ρ_target ⌉', '=ROUNDUP(a/ρ_target,0)', 'Target utilisation 85%',
+             f'=ROUNDUP({PR}H{e}/{PR}{RAT["rho"]},0)', '0', 'Smallest number of servers that keeps ρ ≤ target.'),
+        ]),
+        ('2. Output KPIs from the logs (single run)', [
+            ('Cycle time of one passenger', 'CT_i = t_gate,i − t_arrive,i', '=Depart time − Arrive time',
+             'First passenger in the Model B log', f'={MB}M{d0}-{MB}P{d0}', NUM2,
+             'Same as the "Cycle time" column JaamSim logs.'),
+            ('Mean cycle time', 'CT̄ = (1/N) · Σ CT_i', '=AVERAGE(cycle time column)', 'All passengers, Model B',
+             f'={MB}{b["ct"]}', NUM2, 'Only passengers who reached the gate.'),
+            ('Mean cycle time per class', 'CT̄_k = mean of CT_i with class = k', '=AVERAGEIF(class,1,cycle time)',
+             'Economy, Model B', f'={MB}{b["ct_eco"]}', NUM2, 'Class 1 = Economy, 2 = Priority.'),
+            ('Throughput', 'TH = N_gate / N_arrived', '=COUNT(passenger log)/COUNT(arrival log)', 'Model B',
+             f'={MB}{b["thru"]}', PCT, 'Share of arrivals that reached the gate within 240 min.'),
+            ('Time-weighted average queue', 'L̄q = (1/T) · ∫ Lq(t) dt', 'from .rep (QueueLengthAverage)',
+             'Sum of the 5 queues, Model B', f'={MB}{b["q_total"]}', NUM2,
+             'JaamSim integrates the queue length over time; the 1-min samples give an approximation.'),
+            ('Utilisation (simulated)', 'ρ = busy time / (c · T)', 'from .rep (Utilisation)', 'Economy check-in, Model B',
+             f'={MB}{b["util0"]}', PCT, 'Can differ from theory because of walking delays and random arrivals.'),
+        ]),
+        ('3. Replications: confidence interval (Model B, mean cycle time, n = 10)', [
+            ('Sample mean', 'X̄ = (1/n) · Σ X_r', '=AVERAGE(X1:X10)', 'Mean of the 10 replication means',
+             f'=AVERAGE({rng})', NUM3, 'One value per replication (replications are independent).'),
+            ('Sample standard deviation', 's = √[ Σ (X_r − X̄)² / (n − 1) ]', '=STDEV(X1:X10)', '',
+             f'=STDEV({rng})', NUM3, ''),
+            ('t critical value', 't(1 − α/2, n − 1)', '=TINV(0.05, n-1)', 'α = 0.05, n − 1 = 9',
+             f'=TINV(0.05,COUNT({rng})-1)', NUM3, 'TINV in Excel is two-sided.'),
+            ('CI half-width', 'h = t(1 − α/2, n − 1) · s / √n', '=TINV(0.05,n-1)*s/SQRT(n)', '',
+             '=F{r_t}*F{r_s}/SQRT(10)', NUM3, ''),
+            ('95% confidence interval', '[X̄ − h , X̄ + h]', '=X̄-h and =X̄+h', '',
+             '=FIXED(F{r_m}-F{r_h},2)&" to "&FIXED(F{r_m}+F{r_h},2)', None,
+             'The true mean lies in this range with 95% confidence.'),
+            ('Replications needed', 'n* = ⌈ n · (h / h*)² ⌉ ,  h* = 5% · X̄', '=ROUNDUP(n*(h/(0.05*X̄))^2,0)', '',
+             '=ROUNDUP(10*(F{r_h}/(0.05*F{r_m}))^2,0)', '0', 'n* ≤ 10 means 10 replications are enough.'),
+        ]),
+        ('4. Comparing two systems: paired t-test (B vs C, mean cycle time)', [
+            ('Difference per replication', 'D_r = X_B,r − X_C,r', '=B_r − C_r', 'Replication 1',
+             f'={CO}{ccol}{chdr + 1}', NUM3, 'Paired because replication r uses the same random numbers in B and C.'),
+            ('Mean difference', 'D̄ = (1/n) · Σ D_r', '=AVERAGE(D1:D10)', '', f'={CO}C{crow}', NUM3, ''),
+            ('Std. deviation of differences', 's_D = √[ Σ (D_r − D̄)² / (n − 1) ]', '=STDEV(D1:D10)', '',
+             f'={CO}D{crow}', NUM3, ''),
+            ('Bonferroni significance level', 'α′ = α / k', '=0.05/3', 'k = 3 comparisons (A−B, A−C, B−C)',
+             '=0.05/3', '0.0000', 'Keeps the overall confidence at least 95% (each CI is 98.3%).'),
+            ('Paired CI half-width', 'h_D = t(1 − α′/2, n − 1) · s_D / √n', "=TINV(α',n-1)*s_D/SQRT(n)", '',
+             '=TINV(F{r_a},9)*F{r_sd}/SQRT(10)', NUM3, ''),
+            ('Paired CI', '[D̄ − h_D , D̄ + h_D]', '=D̄-h_D and =D̄+h_D', '',
+             '=FIXED(F{r_d}-F{r_hd},3)&" to "&FIXED(F{r_d}+F{r_hd},3)', None,
+             'If the CI contains 0, the two systems do not differ significantly.'),
+            ('t statistic', 't₀ = D̄ / (s_D / √n)', '=D̄/(s_D/SQRT(n))', '', '=F{r_d}/(F{r_sd}/SQRT(10))', NUM3, ''),
+            ('p-value (two-sided)', 'p = 2 · P(T_(n−1) > |t₀|)', '=TDIST(ABS(t0),n-1,2)', '',
+             '=TDIST(ABS(F{r_t0}),9,2)', '0.0000', ''),
+            ('Decision', 'significant if p < α′  (same as CI not containing 0)', '=IF(p<α′,...)', '',
+             '=IF(F{r_p}<F{r_a},"Significant difference","No significant difference")', None, ''),
+        ]),
+    ]
+    r = 4
+    names = {}
+    for title, items in groups:
+        section(ws, f'A{r}', title)
+        header(ws, r + 1, 1, ['#', 'Quantity', 'Formula', 'Excel', 'Example', 'Value', 'Meaning'])
+        r += 2
+        for name, math, xl, ex, val, fmt, mean in items:
+            names[name] = r
+            r += 1
+        r += 1
+    keys = {'r_m': 'Sample mean', 'r_s': 'Sample standard deviation', 'r_t': 't critical value',
+            'r_h': 'CI half-width', 'r_d': 'Mean difference', 'r_sd': 'Std. deviation of differences',
+            'r_a': 'Bonferroni significance level', 'r_hd': 'Paired CI half-width', 'r_t0': 't statistic',
+            'r_p': 'p-value (two-sided)'}
+    fill = {k: names[v] for k, v in keys.items()}
+    n = 0
+    for title, items in groups:
+        for name, math, xl, ex, val, fmt, mean in items:
+            rr = names[name]
+            n += 1
+            put(ws, f'A{rr}', n, align=Alignment(horizontal='center', vertical='top'))
+            put(ws, f'B{rr}', name, F_BOLD, align=WRAP)
+            put(ws, f'C{rr}', math, Font(name='Cambria', size=11), align=WRAP)
+            put(ws, f'D{rr}', xl, Font(name='Consolas', size=9), align=WRAP)
+            ws[f'D{rr}'].data_type = 's'  # show the formula as text, do not evaluate it
+            put(ws, f'E{rr}', ex, align=WRAP)
+            v = val.format(**fill) if isinstance(val, str) else val
+            put(ws, f'F{rr}', v, F_INPUT if isinstance(val, float) else F_LINK if '!' in str(v) else F_BOLD,
+                fmt, FILL_KEY, align=Alignment(horizontal='right', vertical='top'))
+            put(ws, f'G{rr}', mean, F_NOTE, align=WRAP)
+            ws.row_dimensions[rr].height = 30
+    ws.sheet_view.zoomScale = 90
+
+
 for k in 'ABC':
     build_model_sheet(k)
 build_rationale()
 build_conclusion()
+build_formulas()
 wb.move_sheet('Proposal Rationale', offset=1 - wb.sheetnames.index('Proposal Rationale'))
 for ws in wb.worksheets:
-    ws.sheet_properties.tabColor = {'Model A': 'C00000', 'Proposal Rationale': '7F7F7F', 'Model B': '2A78D6',
-                                    'Model C': 'EB6834', 'Conclusion': '1BAF7A'}[ws.title]
+    ws.sheet_properties.tabColor = NAVY
 wb.active = 0
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 wb.save(OUT)
