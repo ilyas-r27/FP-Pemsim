@@ -27,13 +27,13 @@ Simulation NumberOfReplications { 10 }                               # baris bar
 
 | KPI | A – Existing | B – Proposed 1 | C – Proposed 2 |
 |---|---|---|---|
-| Mean cycle time, all (min) | 92.23 ± 1.93 | 13.14 ± 0.18 | 13.13 ± 0.21 |
-| Mean cycle time, Economy (min) | 112.83 ± 1.65 | 13.18 ± 0.09 | 12.97 ± 0.10 |
-| Mean cycle time, Priority (min) | 79.89 ± 3.47 | 13.04 ± 0.41 | 13.47 ± 0.51 |
-| Total average queue (pax) | 469.75 ± 15.31 | 4.00 ± 0.92 | 4.10 ± 1.01 |
-| Throughput (%) | 18.31 ± 0.36 | 94.36 ± 0.56 | 94.35 ± 0.60 |
+| Mean cycle time, all (min) | 92.23 ± 1.93 | 13.14 ± 0.18 | 12.69 ± 0.05 |
+| Mean cycle time, Economy (min) | 112.83 ± 1.65 | 13.18 ± 0.09 | 13.09 ± 0.07 |
+| Mean cycle time, Priority (min) | 79.89 ± 3.47 | 13.04 ± 0.41 | 11.79 ± 0.04 |
+| Total average queue (pax) | 469.75 ± 15.31 | 4.00 ± 0.92 | 1.80 ± 0.31 |
+| Throughput (%) | 18.31 ± 0.36 | 94.36 ± 0.56 | 94.54 ± 0.58 |
 
-B vs C (paired-t, Bonferroni 98.3%): overall cycle time **tidak berbeda signifikan** (−0.07 s.d. +0.09 min); Economy lebih cepat di C (0.21 min, 10/10 replikasi), Priority lebih cepat di B (0.43 min, 10/10 replikasi).
+B vs C (paired-t, Bonferroni 98.3%): C **signifikan lebih baik**. Overall cycle time −0.45 min (CI 0.28 s.d. 0.62), Economy −0.09 min, Priority −1.26 min (10/10 replikasi), total antrian −2.2 pax. Throughput tidak berbeda (p = 0.09). Di C, Priority 1.30 min lebih cepat dari Economy (p < 0.001); di B tidak berbeda (p = 0.40).
 
 ## Menjalankan ulang
 
