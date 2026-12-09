@@ -42,13 +42,21 @@ MODELS = {
               desc='Same 27 servers as Proposed 1, but pooled: all 15 check-in desks and all 9 security lanes serve '
                    'both classes, and a free desk or lane always takes the next Priority passenger first.',
               units=[12, 3, 6, 3, 3],
+              stations=['Check-in desks 1-12', 'Check-in desks 13-15', 'Security lanes 1-6', 'Security lanes 7-9',
+                        'Boarding gates'],
+              service=['By class: Eco Tri(1.5, 2.5, 4.5), Prio Tri(1.0, 1.5, 2.5)',
+                       'By class: Eco Tri(1.5, 2.5, 4.5), Prio Tri(1.0, 1.5, 2.5)',
+                       'Triangular(0.8, 1.2, 2.0)', 'Triangular(0.8, 1.2, 2.0)', 'Exponential(mean 0.4)'],
               rules=['Pooled (15 desks), Priority first', 'Pooled (15 desks), Priority first',
                      'Pooled (9 lanes), Priority first', 'Pooled (9 lanes), Priority first',
                      'Shared FIFO']),
 }
 STATIONS = ['Economy check-in desks', 'Priority check-in desks', 'Regular security lanes',
             'Priority security lanes', 'Boarding gates']
-STATION_PREFIX = ['EcoDesk', 'PrioDesk', 'RegLane', 'PrioLane', 'BoardingGate']
+# server names: A/B use EcoDesk/PrioDesk/RegLane/PrioLane; C uses Desk1-15 / Lane1-9 (Desk1-12 and Lane1-6 sit
+# where B's Economy/Regular units are, Desk13-15 and Lane7-9 where B's Priority units are)
+STATION_PATTERN = [r'EcoDesk\d+|Desk([1-9]|1[0-2])', r'PrioDesk\d+|Desk1[3-5]', r'RegLane\d+|Lane[1-6]',
+                   r'PrioLane\d+|Lane[7-9]', r'BoardingGate\d+']
 SERVICE = ['Triangular(1.5, 2.5, 4.5)', 'Triangular(1.0, 1.5, 2.5)', 'Triangular(0.8, 1.2, 2.0)',
            'Triangular(0.8, 1.2, 2.0)', 'Exponential(mean 0.4)']
 QUEUES = ['EcoCheckInQueue', 'PrioCheckInQueue', 'EcoSecurityQueue', 'PrioSecurityQueue', 'GateQueue']
@@ -326,12 +334,12 @@ def build_model_sheet(key):
     header(ws, r + 1, 1, ['Station', 'Units', 'Service time (min)', '', 'Queue rule'])
     ws.merge_cells(start_row=r + 1, start_column=3, end_row=r + 1, end_column=4)
     ws.merge_cells(start_row=r + 1, start_column=5, end_row=r + 1, end_column=8)
-    for i, st in enumerate(STATIONS):
+    for i, st in enumerate(m.get('stations', STATIONS)):
         rr = r + 2 + i
         put(ws, f'A{rr}', st)
         put(ws, f'B{rr}', m['units'][i], F_INPUT)
         ref[f'units{i}'] = f'B{rr}'
-        put(ws, f'C{rr}', SERVICE[i])
+        put(ws, f'C{rr}', m.get('service', SERVICE)[i])
         ws.merge_cells(f'C{rr}:D{rr}')
         put(ws, f'E{rr}', m['rules'][i])
         ws.merge_cells(f'E{rr}:H{rr}')
@@ -416,11 +424,11 @@ def build_model_sheet(key):
     header(ws, r + 1, 1, ['Station', 'Units', 'Utilisation'])
     u0 = r + 2
     srv = rep[(rep['class'] == 'Server') & (rep.output == 'Utilisation')]
-    for i, (st, pre) in enumerate(zip(STATIONS, STATION_PREFIX)):
+    for i, (st, pat) in enumerate(zip(m.get('stations', STATIONS), STATION_PATTERN)):
         rr = u0 + i
         put(ws, f'A{rr}', st)
         put(ws, f'B{rr}', f'={ref[f"units{i}"]}', fmt=INT)
-        put(ws, f'C{rr}', float(srv[srv.object.str.match(pre + r'\d+$')].value.mean()), F_INPUT, PCT)
+        put(ws, f'C{rr}', float(srv[srv.object.str.fullmatch(pat)].value.mean()), F_INPUT, PCT)
         ref[f'util{i}'] = f'C{rr}'
 
     # ----- charts -----
