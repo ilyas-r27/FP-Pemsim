@@ -38,12 +38,12 @@ MODELS = {
               units=[12, 3, 6, 3, 3],
               rules=['Dedicated FIFO', 'Dedicated FIFO', 'Dedicated FIFO', 'Dedicated FIFO', 'Shared FIFO']),
     'C': dict(folder='C_proposed_2', cfg='Proposed_System_2', label='C - Proposed 2', sheet='Model C',
-              title='Model C - Proposed System 2 (capacity + flex rule)',
-              desc='Same capacity as Proposed 1, plus a flex rule: a Priority desk or lane that finds the Priority '
-                   'queue empty serves the next Economy passenger instead of staying idle.',
+              title='Model C - Proposed System 2 (pooled desks and lanes, Priority first)',
+              desc='Same 27 servers as Proposed 1, but pooled: all 15 check-in desks and all 9 security lanes serve '
+                   'both classes, and a free desk or lane always takes the next Priority passenger first.',
               units=[12, 3, 6, 3, 3],
-              rules=['FIFO, also served by idle Priority desks', 'Priority first, else Economy (flex)',
-                     'FIFO, also served by idle Priority lanes', 'Priority first, else Economy (flex)',
+              rules=['Pooled (15 desks), Priority first', 'Pooled (15 desks), Priority first',
+                     'Pooled (9 lanes), Priority first', 'Pooled (9 lanes), Priority first',
                      'Shared FIFO']),
 }
 STATIONS = ['Economy check-in desks', 'Priority check-in desks', 'Regular security lanes',
@@ -375,6 +375,7 @@ def build_model_sheet(key):
     section(ws, f'A{r}', 'Where the time goes: mean time per stage (min)')
     header(ws, r + 1, 1, ['Stage', 'Economy', 'Priority', 'All'])
     st0 = r + 2
+    ref['ci_stage_row'] = st0 + 1
     for i, s in enumerate(STAGES):
         rr = st0 + i
         put(ws, f'A{rr}', s.replace(' (min)', ''))
@@ -628,16 +629,17 @@ def build_rationale():
                           '(min + mode + max) / 3.')
 
     r = t + 9
-    section(ws, f'A{r}', '3. Proposed 2: same capacity + flex rule for Priority servers')
+    section(ws, f'A{r}', '3. Proposed 2: same servers, pooled, Priority served first')
     B_ = "'Model B'!"
     header(ws, r + 1, 1, ['Observation in Proposed 1', 'Value', 'Why it matters'])
     ws.merge_cells(start_row=r + 1, start_column=3, end_row=r + 1, end_column=10)
     rows = [
-        ('Utilisation, Priority check-in', f'={B_}{CELLS["B"]["util1"]}', PCT,
-         'Priority desks are idle part of the time ...'),
-        ('Utilisation, Priority security', f'={B_}{CELLS["B"]["util3"]}', PCT, '... and so are Priority lanes ...'),
-        ('Mean cycle time, Economy (min)', f'={B_}{CELLS["B"]["ct_eco"]}', NUM2,
-         '... while Economy (70% of passengers) still waits in its own queue.'),
+        ('Check-in wait + service, Economy (min)', f'={B_}B{CELLS["B"]["ci_stage_row"]}', NUM2,
+         'Economy service takes 2.83 min on average; with 12 desks the wait is short.'),
+        ('Check-in wait + service, Priority (min)', f'={B_}C{CELLS["B"]["ci_stage_row"]}', NUM2,
+         'Priority service is only 1.67 min, yet the total is higher: 3 desks at ~86% form a queue.'),
+        ('Mean cycle time, Priority (min)', f'={B_}{CELLS["B"]["ct_prio"]}', NUM2,
+         'So fast-track passengers are not faster than Economy, and capacity is split into two pools.'),
     ]
     for i, (name, f, fmt, why) in enumerate(rows):
         rr = r + 2 + i
@@ -647,11 +649,11 @@ def build_rationale():
         ws.merge_cells(f'C{rr}:J{rr}')
     rr = r + 6
     texts = [
-        ('Rule', 'A Priority desk or lane takes the next Priority passenger first; if the Priority queue is empty it '
-                 'serves the next Economy passenger instead of staying idle.'),
-        ('Cost', 'No extra desks, lanes or staff compared with Proposed 1; only a queue-selection rule.'),
-        ('Hypothesis', 'Economy waits less, Priority waits a little more; the question is whether the overall cycle '
-                       'time improves. The answer is in the Conclusion tab.'),
+        ('Rule', 'All 15 check-in desks and all 9 security lanes serve both classes. A free desk or lane takes the '
+                 'next Priority passenger first, otherwise the next Economy passenger. Service time follows the class.'),
+        ('Cost', 'No extra desks, lanes or staff compared with Proposed 1; only the queue rule changes.'),
+        ('Hypothesis', 'Pooling leaves no desk idle while someone waits, and serving the shorter Priority jobs first '
+                       'lowers the average wait: Priority clearly faster, Economy about the same, overall better.'),
     ]
     for i, (k, v) in enumerate(texts):
         put(ws, f'A{rr + i}', k, F_BOLD)
@@ -669,7 +671,7 @@ def build_rationale():
             put(ws, f'{L(2 + j)}{rr}', f"='{MODELS[k]['sheet']}'!{CELLS[k][f'units{i}']}", F_LINK, '0')
     rr = r + 2 + len(STATIONS)
     put(ws, f'A{rr}', 'Queue rule')
-    for j, v in enumerate(['Dedicated', 'Dedicated', 'Flex for Priority servers']):
+    for j, v in enumerate(['Dedicated', 'Dedicated', 'Pooled, Priority first']):
         put(ws, f'{L(2 + j)}{rr}', v)
     ws.sheet_view.zoomScale = 90
 
@@ -849,13 +851,13 @@ def build_conclusion():
         ('Capacity', 'Security and the gates are also undersized (offered load at or above the units available), so every '
                      'station has to grow, not only check-in (see Proposal Rationale).'),
         ('Proposals', 'Both proposals solve the problem: mean cycle time drops from about 92 min to about 13 min, '
-                      'the total average queue from about 470 to about 4 passengers, and throughput rises above 93%.'),
-        ('B vs C', 'Overall, Proposed 1 and Proposed 2 are statistically tied (paired t-test, cycle time and queue). '
-                   'The flex rule only moves waiting time between classes: Economy gets faster, Priority slower.'),
-        ('Recommendation', 'Adopt Proposed 1 (12 + 3 check-in desks, 6 + 3 security lanes, 3 gates). It matches '
-                           'Proposed 2 overall, is simpler to staff and keeps Priority passengers faster than Economy.'),
-        ('Flex rule', 'Use the Proposed 2 flex rule only as a temporary measure when the Economy queue builds up and '
-                      'the Priority queue is empty.'),
+                      'the total average queue from about 470 to 2-4 passengers, and throughput rises above 93%.'),
+        ('B vs C', 'Proposed 2 is significantly better than Proposed 1 on overall, Economy and Priority cycle time and '
+                   'on total queue (paired t-test, 98.3% CI, section 3); throughput is the same.'),
+        ('Recommendation', 'Adopt Proposed 2: the same 27 servers as Proposed 1 (12 + 3 desks, 6 + 3 lanes, 3 gates), '
+                           'pooled, with Priority served first. No extra cost, and Priority becomes clearly faster.'),
+        ('Watch point', 'Economy passengers give way to Priority, so the Economy check-in queue can peak a little higher; '
+                        'monitor it during the peak.'),
     ]
     for i, (k, v) in enumerate(items):
         put(ws, f'A{r + 1 + i}', k, F_BOLD, align=Alignment(vertical='top'))
